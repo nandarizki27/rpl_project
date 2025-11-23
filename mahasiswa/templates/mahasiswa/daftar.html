@@ -1,0 +1,53 @@
+{% extends 'mahasiswa/base.html' %} 
+{% load static %} 
+
+{% block content %}
+
+    <div class="container mt-4">
+        <h2 class="mb-4">Daftar Mahasiswa</h2>
+        
+        <a href="{% url 'tambah_mahasiswa' %}" class="btn btn-primary mb-3">
+            <i class="fas fa-plus-circle"></i> + Tambah Mahasiswa
+        </a>
+
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped table-hover">
+                <thead class="thead-dark">
+                    <tr>
+                        <th>NIM</th>
+                        <th>Nama</th>
+                        <th>Program Studi</th>
+                        <th>Angkatan</th>
+                        <th class="text-center">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for mhs in mahasiswas %}
+                    <tr>
+                        <td>{{ mhs.nim }}</td>
+                        <td>{{ mhs.nama }}</td>
+                        <td>{{ mhs.programstudi }}</td>
+                        <td>{{ mhs.angkatan }}</td>
+                        <td class="text-center" style="width: 150px;">
+                            <a href="{% url 'edit_mahasiswa' mhs.id %}" class="btn btn-sm btn-warning">
+                                Edit
+                            </a> 
+                            <a href="{% url 'hapus_mahasiswa' mhs.id %}" class="btn btn-sm btn-danger ml-1" 
+                            onclick="return confirm('Apakah Anda yakin ingin menghapus {{ mhs.nama }} ({{ mhs.nim }})?');">
+                                Hapus
+                            </a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="text-center text-muted">
+                            Belum ada data mahasiswa yang tersimpan.
+                        </td> 
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+{% endblock content %}

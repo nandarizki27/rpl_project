@@ -1,0 +1,72 @@
+/* style.css (Disempurnakan untuk Background Gambar) */
+
+/* Pengaturan Body Dasar dan BACKGROUND GAMBAR */
+body { 
+    font-family: Arial, sans-serif; 
+    margin: 0; 
+    padding: 0; 
+    
+    /* >>>>>>>>>> PERBAIKAN UTAMA DI SINI <<<<<<<<<< */
+    background-image: url('../img/background-motor.jpg'); /* Ganti path jika perlu */
+    background-size: cover;          /* Gambar menutupi seluruh layar */
+    background-position: center center; /* Memusatkan gambar */
+    background-repeat: no-repeat;    /* Mencegah pengulangan gambar */
+    background-attachment: fixed;    /* Gambar tetap di tempat saat scroll */
+    background-color: #f0f0f0;       /* Warna fallback jika gambar gagal dimuat */
+    /* >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> */
+}
+
+/* Header Kustom (custom-header) */
+.custom-header { 
+    /* Menggunakan transparansi agar background gambar sedikit terlihat */
+    background-color: rgba(43, 108, 176, 0.9); /* Biru dengan 90% opacity */
+    color: white; 
+    padding: 15px 20px; /* Padding sedikit ditingkatkan */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); /* Efek bayangan yang lebih jelas */
+}
+
+/* Kontainer Utama untuk Konten (PENTING untuk Keterbacaan Teks) */
+.content-wrapper { 
+    padding: 20px 0; /* Memberi ruang di atas dan bawah */
+    /* >>>>>>>>>> PERBAIKAN KEDUA DI SINI <<<<<<<<<< */
+    /* Memberi background putih semi-transparan pada konten agar teks terlihat jelas */
+    background-color: rgba(255, 255, 255, 0.95); /* Putih 95% opacity */
+    min-height: calc(100vh - 120px); /* Memastikan content mengisi tinggi layar */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Bayangan halus pada kotak konten */
+    /* >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> */
+}
+
+/* Tombol (Gaya ini akan ditimpa Bootstrap, disarankan dihapus atau diganti nama) */
+/* Saya beri nama ulang menjadi custom-btn untuk menghindari konflik */
+.custom-btn { 
+    display: inline-block; 
+    padding: 10px 18px; 
+    background: #2b6cb0; 
+    color: white !important; 
+    text-decoration: none; 
+    border-radius: 6px; 
+    transition: background-color 0.3s ease; 
+}
+.custom-btn:hover {
+    background: #205c90; 
+}
+
+/* Area Hero/Landing Page */
+.hero { 
+    text-align: center; 
+    padding: 60px 20px; 
+}
+
+/* Logo atau elemen gambar lainnya */
+.logo { 
+    width: 120px; 
+    height: auto; 
+    display: block; 
+    margin: 0 auto 15px; 
+}
+
+/* Footer agar terlihat di atas background */
+footer {
+    background-color: rgba(255, 255, 255, 0.7); /* Background footer semi-transparan */
+    padding: 10px 0;
+}
